@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>MyHouse: przed i po</title>
+<style>
+@font-face{font-family:Zal;src:url(ZalandoSans.woff2) format('woff2');font-weight:200 900;font-stretch:75% 125%}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:400 16px/1.35 Zal,system-ui,sans-serif;background:#e7e7e4;color:#161616;display:grid;grid-template-rows:auto auto 1fr;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}:focus-visible{outline:3px solid #1a66ff;outline-offset:2px}
+.gora{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#161616;color:#fff;flex-wrap:wrap}.gora button{background:none;border:0;border-radius:6px;padding:9px 12px;font-weight:600;min-height:38px;white-space:nowrap}.gora button:hover{background:#333}.gora button[aria-pressed=true]{background:#fff;color:#161616}.gora .odstep{flex:1}.gora .tryb{border:1px solid #777}
+.opis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;padding:9px 18px;background:#fff;min-height:62px}.opis p{margin:0}.opis b{display:block;font-size:14px;color:#555;font-weight:700}
+main{min-height:0;display:flex;flex-direction:column}.pole{flex:1;min-height:0;display:flex;gap:12px;padding:8px 14px 12px;justify-content:center}.kol{flex:1 1 0;min-width:0;max-width:410px;display:flex;flex-direction:column;gap:6px}.kol h2{margin:0;font-size:17px;line-height:26px;font-weight:800;display:flex;align-items:center;gap:8px;white-space:nowrap}.kol h2 a{margin-left:auto;font-size:19px;font-weight:700;color:inherit;text-decoration:none;padding:0 6px}
+.pr{display:flex;flex:none}.pr i{width:15px;height:15px;border:1px solid #0003}.ram{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:12px;background:#fff;border:3px solid #161616}.ram iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.komp .kol{display:none;max-width:none}.komp .kol.wyb{display:flex}.wersje{display:none;gap:6px;padding:8px 14px 0}.komp .wersje{display:flex}.wersje button{background:#fff;border:2px solid #161616;border-radius:8px;padding:6px 14px;font-weight:700}.wersje button[aria-pressed=true]{background:#161616;color:#fff}.komp .kol h2{display:none}
+dialog{border:0;border-radius:12px;padding:16px 24px;max-width:640px;width:calc(100vw - 32px);font-size:17px}dialog::backdrop{background:#000a}dialog h2{margin:0 0 10px}dialog li{margin:4px 0}dialog button{margin-top:10px;padding:12px 20px;border:0;border-radius:8px;background:#161616;color:#fff;font-weight:700}
+@media(max-width:900px){body{overflow:auto;grid-template-rows:auto auto 78vh}.opis{grid-template-columns:1fr;gap:6px}.pole{overflow-x:auto;justify-content:flex-start}.kol{flex:0 0 78vw}.komp .kol{flex:1}}
+</style></head><body>
+<nav class="gora" aria-label="Miejsca na stronie"><span id="miejsca" style="display:contents"></span><span class="odstep"></span><button class="tryb" id="co">Co zniknęło</button><button class="tryb" id="tryb">Pokaż na komputerze</button></nav>
+<div class="opis" aria-live="polite"><p><b>Problem dziś <span id="tel"></span></b><span id="p"></span></p><p><b>Rozwiązanie</b><span id="r"></span></p><p><b>Efekt</b><span id="e"></span></p></div>
+<main><div class="wersje" id="wersje"></div><div class="pole" id="pole"></div></main>
+<dialog id="okno"><h2 tabindex="-1" autofocus style="outline:0">Co zniknęło i dlaczego</h2><ul>
+<li><b>„Usługi”:</b> 3 z 4 kart to kredyt, zakup i ubezpieczenia. Sprzedaż jest opisana w krokach.</li>
+<li><b>„Dlaczego my”:</b> te same cztery punkty są w innych miejscach strony.</li>
+<li><b>Krok o kredycie i wybór „Zakup”:</b> nowa strona mówi do sprzedających. O kredycie i ubezpieczeniu zostały tylko krótkie wzmianki.</li>
+<li><b>Te same liczby drugi i trzeci raz, żółty pasek z przyciskiem:</b> powtórka.</li>
+<li><b>97,3% skuteczności:</b> strona nie mówi, z czego to policzono.</li>
+<li><b>Suwak „przed i po”:</b> wróci, gdy biuro da własne zdjęcia.</li>
+<li><b>„28+ ofert” i „100% profesjonalne zdjęcia”:</b> liczba ofert jest dla kupujących i szybko się starzeje, a na 100% nie ma dowodu.</li>
+<li><b>Wideo z nieruchomości:</b> wróci, gdy biuro potwierdzi, że je robi.</li>
+<li><b>„Każdy agent z licencją”:</b> wróci, gdy biuro poda numery. Na razie jest numer pana Jarosława.</li>
+<li><b>Zdjęcie zespołu przy kontakcie:</b> zespół widać już na górze strony.</li>
+<li><b>Trzy opinie kupujących i opinia pani Sofiyi:</b> w treści nie ma słowa o sprzedaży. Zostają w Google.</li>
+<li><b>Pole e-mail i maile agentów:</b> żeby oddzwonić, wystarczy telefon. Mail do biura zostaje.</li>
+<li><b>Granatowa mgła na zdjęciu:</b> zasłaniała ludzi.</li></ul><button>Zamknij</button></dialog>
+<script>
+const M=[
+['Góra','gora','gora','„Twoja historia zaczyna się tutaj” pasuje do każdego biura. Ludzi zasłania granatowa mgła.','Nagłówek mówi, w czym biuro Cię wyręczy. Zdjęcie jest czyste, a kolory te same: granat i żółty.','Od razu widać twarze i to, w czym biuro pomaga. Numer jest pod nagłówkiem.'],
+['Spacer 3D','wirtualne-spacery','#wirtualne-spacery','Jest dopiero na 14. ekranie. Na telefonie dotknięcie wyrzuca ze strony biura.','Duży, zaraz pod górą. Otwiera się na tej samej stronie, z przyciskiem „Zadzwoń”.','Z 14. ekranu na 2. Przycisk „Zadzwoń” jest cały czas pod ręką.'],
+['Opinie','testimonials','#testimonials','Są na 20. ekranie. Połowę, 3 z 6, napisali kupujący.','Cztery opinie osób, które sprzedały z biurem mieszkanie, i ocena 5,0 z 98 opinii w Google.','Z 20. ekranu na 3. Sprzedający czyta o kimś takim jak on.'],
+['Sprzedane','portfolio','#portfolio','Są na 15. ekranie, a przed nimi trzeci raz te same liczby.','Dom i dwa mieszkania, zaraz po opiniach.','Z 15. ekranu na 3.'],
+['Jak działamy','process','#process','Pięć kroków zajmuje 4,4 ekranu. Drugi krok jest o kredycie.','Cztery krótkie kroki, tylko o sprzedaży.','Z 4,4 ekranu zostaje 1,2.'],
+['O nas','zespol','#zespol','Biuro mówi o sobie przed opiniami. Numery agentów są schowane, a przy pani Hannie jest numer pana Jarosława.','Najpierw opinie i sprzedane nieruchomości, potem adres i czworo agentów.','Pod każdym zdjęciem od razu widać numer. Numer pani Hanny potwierdzi biuro.'],
+['Pytania','faq','#faq','Cztery z sześciu pytań dotyczą kredytu i ubezpieczenia.','Cztery pytania sprzedającego: koszt, papiery, sprzedaż razem z kupnem, okolica.','Sprzedający znajdzie tu swoje pytania. Odpowiedzi potwierdzi biuro.'],
+['Kontakt','contact','.contact','Trzy pola: imię, telefon i e-mail. Formularz jest tylko na samym dole.','Dwa pola: imię i telefon. Przycisk na górze otwiera formularz od razu.','Mniej pisania i mniej przewijania: cała strona ma 9 ekranów zamiast 25.']];
+const W=[['Dziś','dzis/index.html',['#173961','#ffcc02','#fff']],['Nowa (makieta)','index.html',['#173961','#ffcc02','#fff']]];
+const $=x=>document.getElementById(x),pole=$('pole');let m=0,w=1,komp=false;
+W.forEach(([n,u,k],i)=>{const d=document.createElement('section');d.className='kol';d.innerHTML=`<h2><span class="pr">${k.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${n}${i?`<a href="${u}" target="_blank" aria-label="Otwórz w nowej karcie: ${n}" title="Otwórz całą stronę w nowej karcie">↗</a>`:''}</h2><div class="ram"><iframe src="${u}" title="${n}"></iframe></div>`;pole.append(d);d.querySelector('iframe').onload=skok;
+{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{w=i;rys()};$('wersje').append(b)}});
+M.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>{m=i;rys();skok()};$('miejsca').append(b)});
+function skok(){document.querySelectorAll('iframe').forEach(f=>f.contentWindow.postMessage({sekcja:M[m][1],stara:M[m][2]},'*'))}
+function rozm(){document.querySelectorAll('.ram').forEach(r=>{const f=r.firstChild,B=komp?1440:390,W0=r.clientWidth,H=r.clientHeight;if(!W0)return;const s=W0/B;f.style.width=B+'px';f.style.height=Math.ceil(H/s)+'px';f.style.transform=`scale(${s})`})}
+function rys(){[...$('miejsca').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==m));[...$('wersje').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==w));$('p').textContent=M[m][3];$('r').textContent=M[m][4];$('e').textContent=M[m][5];document.body.classList.toggle('komp',komp);[...pole.children].forEach((k,i)=>k.classList.toggle('wyb',i==w));$('tryb').textContent=komp?'Pokaż na telefonie':'Pokaż na komputerze';$('tel').textContent=komp?'(liczby ekranów dotyczą telefonu)':'';rozm()}
+$('tryb').onclick=()=>{komp=!komp;rys();setTimeout(skok,120)};$('co').onclick=()=>$('okno').showModal();$('okno').querySelector('button').onclick=()=>$('okno').close();
+addEventListener('resize',rozm);addEventListener('keydown',e=>{if($('okno').open)return;if(e.key=='ArrowRight'||e.key=='ArrowLeft'){m=(m+(e.key=='ArrowRight'?1:M.length-1))%M.length;rys();skok()}else if('12'.includes(e.key)&&komp){w=e.key-1;rys()}});
+rys();
+</script></body></html>

@@ -1,0 +1,42 @@
+/* JEDEN KOLOR PROWADZI (--glowny), DRUGI DOPELNIA (--dodatek). Kody kolorow sa w pliku zielony.css albo brazowy.css.
+   Glowny: menu, gora, co druga sekcja, wszystkie naglowki, ikony, linki, stopka.
+   Dodatek: na jednym ekranie jedna rzecz, na ktora trzeba spojrzec albo ktora trzeba kliknac. */
+:root{--ciemne:var(--glowny);--ciemne2:var(--glowny);--metoda:#fff;--metoda-t:var(--glowny);--podpis:#fff;--na-bialym:var(--glowny);--akcent:#fff;--link:var(--glowny);--naglowek:var(--glowny);--color-bg-light:#fff;--color-border:#d9d9d9;
+--guzik:var(--dodatek);--guzik-t:#fff;--guzik-hover:var(--dodatek-2);--guzik-c:var(--dodatek);--guzik-c-t:#fff;--guzik-c-h:var(--dodatek-2);
+--liczby:var(--glowny);--liczby-t:#fff;--kafel:var(--dodatek);--kafel-t:#fff;--gwiazdki:var(--glowny);--dzialka:var(--glowny);--cta:var(--dodatek);--cta-ikona:#fff;--cta-ikona-t:var(--dodatek);
+--proces:var(--glowny);--proces-t:#fff;--portale:brightness(0) invert(1);--portale-o:1;--numer:var(--dodatek);--numer-t:#fff;--deska:var(--glowny);--ikona:var(--glowny);--kontakt-ikona:var(--glowny);--kontakt-ikona-t:#fff;--stopka:var(--glowny)}
+/* pasek z liczbami jest czescia gory, nie osobnym kolorem */
+.hero-stats .container{position:relative}.hero-stats .container::before{content:"";position:absolute;left:24px;right:24px;top:-20px;height:1px;background:#fff}
+.ocena{border:0;background:var(--kafel)}
+/* podpis pod zdjeciem: sam tekst na bieli */
+.portfolio-card{border-radius:0!important;overflow:visible}.portfolio-card .portfolio-card-image{border-radius:12px;overflow:hidden}.portfolio-card .portfolio-card-content{padding:12px 0 6px;color:var(--color-text-light)}.portfolio-card .portfolio-card-title{color:var(--glowny)}.portfolio-card .portfolio-card-location{color:var(--color-text-light)}
+/* pasek "nastepna" caly w kolorze dodatku, przycisk bialy */
+.portfolio-cta .btn-primary{background:#fff!important;color:var(--dodatek-2)!important}.portfolio-cta .btn-primary:hover{background:#ececec!important}
+@media(max-width:760px){.hero-stats .container::before{left:18px;right:18px;top:-14px}}
+/* ===== dopracowanie: komputer ===== */
+@media(min-width:961px) and (max-width:1279px){.hero-content{padding:32px 0}.hero-title{font-size:2.6rem}.hero-cta .btn{padding:18px 16px}.hero-bg img{object-position:46% 30%}}
+@media(min-width:1280px) and (max-height:800px){.hero-title{font-size:2.9rem}.hero-content{padding:36px 0 32px}}
+@media(min-width:761px){.o-dwa .testimonial-content:not(.cala){display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}.o-dwa .wiecej{display:block}.section-subtitle{max-width:none}}
+@media(min-width:961px){.navbar .nav-form button,.navbar .nav-menu .nav-cta{box-sizing:border-box;height:48px;padding:0 18px!important;display:inline-flex!important;align-items:center}}
+@media(min-width:761px) and (max-width:1199px){.portale{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 36px}.portale p{grid-column:1/4}.portale img{max-width:100%}}
+/* ===== dopracowanie: wszedzie ===== */
+.q,.portfolio-card-location .q{opacity:1}
+.navbar:not(.scrolled) .logo-img,.navbar.scrolled .logo-img{filter:brightness(0) invert(1)!important}
+.team-card-info .team-card-name{line-height:1.2}.testimonial-card .author-badge{display:block;line-height:1.35}
+.p-mg{display:flex;align-items:center;gap:14px;color:#fff;font-weight:700;font-size:1.25rem;line-height:1}.portale .p-mg img{width:64px;max-width:none;height:34px;object-fit:cover;object-position:left center;clip-path:inset(0 0 22% 0);position:relative;top:3px}
+/* ===== dopracowanie: telefon ===== */
+@media(max-width:760px){html{scroll-padding-bottom:96px}.o-kar .testimonial-content:not(.cala){display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}.kafel.sp-drugi .graj{left:10px;right:10px;bottom:10px}.ulica{display:block}.portale img[alt="OLX"]{margin-left:-29px}}
+@media(max-width:374px){.ocena{padding:18px 14px;gap:0 14px}.ocena b{font-size:3.6rem}.team-card .btn{margin:12px 8px;padding:14px 2px;font-size:.9375rem;gap:2px}.team-card .btn .q{font-size:.6875rem}.contact-method{gap:12px}.contact-method-value{font-size:1rem}.kafel.sp-drugi .graj{left:8px;right:8px;padding:10px 8px;gap:7px}.portfolio-card:not(.portfolio-card-featured) .portfolio-card-title{font-size:1rem}}
+/* powiekszony tekst w telefonie */
+@media(max-width:760px){.hero-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}.hero-title{font-size:min(2.05rem,11.5vw)}.hero-stat-value{font-size:min(1.4rem,6.2vw)}.hero-stat-label{font-size:min(.9375rem,4.6vw)}.contact-method>div:last-child{min-width:0;overflow-wrap:anywhere}}
+@media(max-width:350px){.hero-title{font-size:min(1.9rem,11.5vw)}.hero-stat-value{font-size:min(1.2rem,6.2vw)}}
+/* ===== poprawki po kontroli ===== */
+.section.team{background:var(--glowny);padding-top:60px;padding-bottom:60px}.section.team .section-title,.section.team .section-title .accent{color:#fff!important}.section.team .team-card{border:0;background:#fff}.section.about{padding-bottom:60px}
+@media(max-width:760px){.section.team{padding-top:32px;padding-bottom:32px}.section.about{padding-bottom:32px}}
+@media(min-width:961px){.navbar .nav-menu .nav-cta{background:#fff!important;color:var(--glowny)!important}.navbar .nav-menu .nav-cta:hover{background:#ececec!important}}
+.hero .btn-primary:hover{background:#fff!important;color:var(--dodatek-2)!important}
+.section-dark .contact-form-card .btn-primary:hover{background:var(--guzik-hover)!important}
+.portfolio-cta .btn-primary{color:var(--dodatek)!important}
+@media(min-width:961px) and (max-width:1024px){.portfolio-cta-content{flex-direction:row;text-align:left}}
+/* telefon poziomo; zostaje na koncu */
+@media(min-width:600px) and (max-width:960px) and (max-height:500px){.nav-menu{justify-content:flex-start;padding:76px 24px 16px;gap:0;overflow-y:auto}.hero-bg{position:absolute;top:var(--navbar-height);right:0;bottom:0;left:54%;height:auto;order:0}.hero-bg img{object-position:43% 30%}.hero-text{max-width:50vw}.hero-title{font-size:1.75rem;margin-bottom:10px}.hero-content{padding:18px 0}.hero-subtitle{font-size:1rem;line-height:1.4;margin-bottom:14px}}

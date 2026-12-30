@@ -1,0 +1,6 @@
+/* oryginalne kolory biura: granat prowadzi, zolty dopelnia; na zoltym zawsze granatowy napis */
+:root{--glowny:#173961;--dodatek:#ffcc02;--dodatek-2:#e6b800;--guzik-t:var(--glowny);--guzik-c-t:var(--glowny);--kafel-t:var(--glowny);--numer-t:var(--glowny);--cta-ikona:var(--glowny);--cta-ikona-t:#fff}
+.portfolio-cta .portfolio-cta-title{color:var(--glowny)!important}
+.portfolio-cta .btn-primary{background:var(--glowny)!important;color:#fff!important}.portfolio-cta .btn-primary:hover{background:#0f2947!important;color:#fff!important}
+.hero .btn-primary:hover{background:#fff!important;color:var(--glowny)!important}
+.portfolio-cta :focus-visible,.ocena :focus-visible{outline-color:var(--glowny)!important}
